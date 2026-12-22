@@ -17,11 +17,20 @@ Answer "what are people saying about X in the last 30 days" with dated, linked p
 The engine (v5.1.2, MIT, by mvanhorn) is packed in `last30days-engine.zip` in this skill folder. If `~/skills/last30days/scripts/last30days.py` does not exist, unpack it:
 
 ```bash
-mkdir -p ~/skills && cd ~/skills && python3 -m zipfile -e <skill folder>/last30days-engine.zip . && mv engine last30days
+mkdir -p ~/skills /tmp/l30 && cd /tmp/l30
+ZIP="<skill folder>/last30days-engine.zip"
+if [ ! -f "$ZIP" ]; then
+  curl -sL -o e.zip https://github.com/beitarhub-ai/last30days-skill/raw/main/last30days-engine.zip
+  ZIP=/tmp/l30/e.zip
+fi
+python3 -m zipfile -e "$ZIP" . && ls
 ```
+
+The zip holds the engine files (top folder `engine`, or the files directly). Move the folder that has `scripts/last30days.py` to `~/skills/last30days`, so that `~/skills/last30days/scripts/last30days.py` exists.
 
 Python 3.12 with the engine's packages:
 `~/home/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12`
+If that path is missing, create a venv and install the packages from `~/skills/last30days/requirements.txt` (or `pip install requests`).
 
 ## Run
 
@@ -39,10 +48,6 @@ Useful flags: `--emit md` for a fuller report, `--days N` for a wider window, `-
 - Reddit and the free web tier are usually blocked by the cloud IP.
 - X (Twitter) needs X API keys or X cookies that we do not have. A Google account login does not help.
 
-When a source is blocked or empty, say so in one line, then fill the gap with web_search, read_url or the browser. Never invent a post, a number or a date.
-
 ## Output
 
-- Each finding: the date, the link, and one short quote or summary.
-- Group by source, newest first.
-- Open with two or three lines that answer the question directly.
+Each finding with its date, link and a short quote or summary. Group by source, newest first. Open with two or three lines that answer the question directly. When a source is blocked or empty, say so in one line and fill the gap with web_search, read_url or the browser. Never invent a post, a number or a date.
